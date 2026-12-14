@@ -1,24 +1,32 @@
-# GEB Study Hub — Olive Glass Edition
+# GEB Study Hub
 
-A responsive, six-page study workspace for Genetic Engineering & Biotechnology.
+A responsive study workspace for **Genetic Engineering & Biotechnology** students, built with a calm olive-glass interface.
+
+**Live site:** https://tahsenahmmed.github.io/geb-study-hub/
 
 ## Pages
-- `index.html` — dashboard and progress snapshot
+- `index.html` — interactive dashboard, learning KPIs, subject progress, and next steps
 - `courses.html` — five subjects with topic checklists and progress tracking
 - `notes.html` — searchable, course-filtered revision notes
-- `flashcards.html` — reveal, shuffle, filter, and mark cards as mastered
-- `quiz.html` — shuffled MCQ practice with instant feedback and explanations
+- `flashcards.html` — flashcard practice with spaced-repetition ratings (Again, Hard, Good, Easy)
+- `quiz.html` — randomized MCQ practice with instant feedback and explanations
 - `planner.html` — daily checklist and Pomodoro focus/break timer
 
-## Shared assets
-- `style.css` — responsive olive glassmorphism design, light/dark themes, reduced-motion support
-- `app.js` — study content, interactions, and local progress persistence
+## Features
+- Responsive layout with a mobile bottom navigation bar
+- Light/dark theme with system preference support
+- Global search across courses, notes, and flashcards (`Ctrl + K`)
+- Local progress tracking and quiz performance indicators
+- Daily flashcard due counter and review scheduling
+- JSON export/import for transferring or restoring study progress
+- Installable Progressive Web App with offline caching for core study pages
+- No external JavaScript libraries or build tools required
 
 ## Run locally
-Keep all files in the same folder and open `index.html` in a modern browser. No build tools or external libraries are required.
+Keep the files in the same folder and open `index.html` in a modern browser. For full PWA and offline functionality, serve the folder over localhost or HTTPS.
 
-## Persistence
-Theme, topic completion, mastered flashcards, checklist progress, and completed focus sessions are saved in the browser's local storage on the current device/browser. They do not automatically sync between devices.
+## Persistence and backups
+Study progress is stored in browser local storage on the current device/browser. It does not automatically sync between devices. Use the **Backup** and **Import** controls to export or restore a JSON backup.
 
-## Deploy
-GitHub Pages can serve this repository directly from the root of the `main` branch.
+## Deployment
+The site is published with GitHub Pages from the root of the `main` branch.
