@@ -113,7 +113,7 @@ function addReviewControls(){
 function rateCard(r){
  const box=$("#flashcard"),question=box?.querySelector(".question")?.textContent;if(!question)return;
  const s=getState();s.cardReviews=s.cardReviews||{};const old=s.cardReviews[question]||{interval:0};
- const days=[0,1,3,7][r];const next=r===0?0:(r===1?Math.max(1,Math.round((old.interval||1)*1.2)):r===2?Math.max(3,Math.round((old.interval||1)*2.5)):Math.max(7,Math.round((old.interval||1)*4));
+ const days=[0,1,3,7][r];const next=r===0?0:(r===1?Math.max(1,Math.round((old.interval||1)*1.2)):r===2?Math.max(3,Math.round((old.interval||1)*2.5)):Math.max(7,Math.round((old.interval||1)*4)));
  const due=new Date();due.setDate(due.getDate()+ (r===0?0:next));
  s.cardReviews[question]={interval:next,due:due.toISOString().slice(0,10),lastReviewed:new Date().toISOString(),rating:["Again","Hard","Good","Easy"][r]};
  markStudyDay(s);putState(s);updateDueLabels();dashboard();alert(r===0?"Card scheduled to review again today.":"Next review in "+next+" day"+(next===1?"":"s")+".");
