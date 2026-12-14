@@ -1,0 +1,11 @@
+{
+  "name": "GEB Study Hub",
+  "short_name": "GEB Hub",
+  "description": "Study workspace for Genetic Engineering and Biotechnology.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f1e6",
+  "theme_color": "#68783f",
+  "icons": []
+}
