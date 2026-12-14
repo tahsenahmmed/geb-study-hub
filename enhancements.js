@@ -72,14 +72,42 @@ function dashboard(){
  const hero=$(".dashboard-hero");if(hero&& (done>0||mastered>0||quiz.length>0)){hero.classList.add("compact-returning");const h=hero.querySelector("h1");if(h)h.innerHTML='Welcome back. <span style="color:var(--olive)">Keep going.</span>';const p=hero.querySelector("p");if(p)p.textContent="Your next step is ready. Continue a topic, clear today's reviews, or test your recall."}
  const actions=$("#homeActions");if(actions&&done===0&&mastered===0&&quiz.length===0){actions.textContent="";const c=make("article","card action-card");c.append(make("div","eyebrow","First session"),make("h3","","Start your first topic"),make("p","muted","Choose a course and mark topics as you work through them. Your progress stays on this device."));const a=make("a","btn primary","Explore courses →");a.href="courses.html";c.append(a);const q=make("a","btn","Try a 5-question sample quiz →");q.href="quiz.html?sample=5";c.append(q);actions.append(c)}
  const courses=$("#homeCourses");if(courses&&done===0){const existing=courses.querySelector(".empty");if(existing)existing.remove();const c=make("article","card empty-state");c.append(make("h3","","Your subject progress will appear here"),make("p","muted","Complete your first topic to see progress bars and identify subjects that need attention."));const a=make("a","btn primary","Start a topic →");a.href="courses.html";c.append(a);courses.prepend(c)}
- const dueBadge=make("span","due-badge",String(due));dueBadge.setAttribute("aria-label",due+" flashcards due");document.querySelectorAll('.mobile-tabs a[href="flashcards.html"]').forEach(a=>a.append(dueBadge));
+ installAttentionFilter();\n const dueBadge=make("span","due-badge",String(due));dueBadge.setAttribute("aria-label",due+" flashcards due");document.querySelectorAll('.mobile-tabs a[href="flashcards.html"]').forEach(a=>a.append(dueBadge));
 }
+
+function installAttentionFilter(){
+ const filters=$("#courseFilters"),grid=$("#homeCourses");if(!filters||!grid)return;
+ filters.querySelectorAll("button").forEach(old=>{
+  const b=old.cloneNode(true);old.replaceWith(b);
+  b.addEventListener("click",()=>{
+   filters.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));
+   const s=getState(),mode=b.dataset.filter;grid.textContent="";
+   const results=s.quizResults||[];
+   const visible=DATA.filter(d=>{
+    const completed=(s.done?.[d.id]||[]).filter(Boolean).length;
+    const attempts=results.filter(x=>x.subject===d.id);
+    const avg=attempts.length?attempts.reduce((n,x)=>n+x.pct,0)/attempts.length:null;
+    return mode==="all"||(mode==="complete"&&completed===d.topics.length)||(mode==="attention"&&(completed<d.topics.length||(avg!==null&&avg<60)));
+   });
+   visible.forEach(d=>{
+    const completed=(s.done?.[d.id]||[]).filter(Boolean).length,pct=Math.round(completed/d.topics.length*100);
+    const attempts=results.filter(x=>x.subject===d.id),avg=attempts.length?Math.round(attempts.reduce((n,x)=>n+x.pct,0)/attempts.length):null;
+    const card=make("article","card course-progress-card"),head=make("div","course-card-head");
+    head.append(make("span","course-icon",d.icon),make("span","tag",pct+"% complete"));card.append(head,make("h3","",d.name),make("p","muted",completed+" of "+d.topics.length+" topics complete"+(avg===null?"":" · Quiz average "+avg+"%")));
+    const bar=make("div","progress"),fill=make("i");fill.style.width=pct+"%";bar.append(fill);card.append(bar);
+    const row=make("div","row");const n=make("a","text-link","Review notes →");n.href="notes.html";const fc=make("a","text-link","Review flashcards →");fc.href="flashcards.html";row.append(n,fc);card.append(row);grid.append(card);
+   });
+   if(!visible.length)grid.append(make("div","empty","No subjects match this filter."));
+  });
+ });
+}
+
 function addReviewControls(){
  if(document.body.dataset.page!=="flashcards")return;
- const area=$("#flashcard")?.parentElement;if(!area||$("#reviewControls"))return;
+ const area=$("#markMastered")?.closest(".row");if(!area||$("#reviewControls"))return;
  const wrap=make("div","review-controls");wrap.id="reviewControls";wrap.append(make("p","muted","How well did you recall this? Rate after revealing the answer."));
  [["Again",0],["Hard",1],["Good",2],["Easy",3]].forEach(([label,r])=>{const b=make("button","btn review-rate",label);b.onclick=()=>rateCard(r);wrap.append(b)});
- area.append(wrap);updateDueLabels();
+ area.insertAdjacentElement("afterend",wrap);updateDueLabels();
 }
 function rateCard(r){
  const box=$("#flashcard"),question=box?.querySelector(".question")?.textContent;if(!question)return;
