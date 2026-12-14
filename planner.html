@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GEB Study Hub</title>
+<meta name="claude:search" content="A study website for genetic engineering and biotechnology students with a teal and amber design. Sections: course cards, concise revision notes, a flashcard trainer with course filters and shuffle, and a progress planner with checklists. Covers biochemistry, enzymology, physiology, genetics and microbiology. Light and dark modes, mobile friendly.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3e9;--card:#fffef8;--ink:#252b1d;--mute:#69705b;--line:#e1e2d2;--pri:#68783f;--pri2:#414f2b;--acc:#b49a55;--soft:#e9ecd9;--hdr:rgba(244,243,233,.90);--shadow:0 6px 24px rgba(43,52,29,.09);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b12;--card:#22291a;--ink:#edf0df;--mute:#b0b99a;--line:#39432b;--pri:#b1c17a;--pri2:#788b4d;--acc:#d0b66f;--soft:#303a24;--hdr:rgba(23,27,18,.91);--shadow:0 6px 24px rgba(0,0,0,.38)}}
+:root[data-theme="dark"]{--bg:#171b12;--card:#22291a;--ink:#edf0df;--mute:#b0b99a;--line:#39432b;--pri:#b1c17a;--pri2:#788b4d;--acc:#d0b66f;--soft:#303a24;--hdr:rgba(23,27,18,.91);--shadow:0 6px 24px rgba(0,0,0,.38)}
+*{box-sizing:border-box}
+html{height:auto;scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hdr);backdrop-filter:blur(10px);z-index:20}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:21;background:var(--hdr);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.brand{font:700 1.05rem Fraunces,Georgia,serif;white-space:nowrap}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.links a{padding:6px 11px;border-radius:99px;font-size:.88rem;font-weight:500;color:var(--mute);white-space:nowrap}
+.links a:hover{background:var(--soft);color:var(--ink)}
+.tog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;width:36px;height:36px;font-size:1rem;cursor:pointer;flex:0 0 auto}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.hero{background:radial-gradient(circle at 85% 10%,rgba(190,177,112,.32),transparent 40%),linear-gradient(135deg,#39472a,#596b38 60%,#78864d);color:#fff;border-radius:0 0 28px 28px;overflow:hidden;position:relative}
+.hero .wrap{padding-top:44px;padding-bottom:48px;position:relative}
+.tag{display:inline-block;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:99px;font-size:.8rem;font-weight:600;letter-spacing:.04em}
+.hero h1{font-size:clamp(2rem,7vw,3.4rem);margin:14px 0 12px;max-width:600px}
+.hero p{max-width:520px;color:rgba(255,255,255,.86);margin:0 0 22px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:12px;font-weight:600;font-size:.95rem;border:0;cursor:pointer;font-family:inherit}
+.b1{background:#c0ad70;color:#252b1d}.b2{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.stats b{display:block;font:700 1.7rem Fraunces,Georgia,serif;color:#d8c58b}.stats span{font-size:.82rem;color:rgba(255,255,255,.8)}
+.helix{position:absolute;right:-30px;top:10px;width:230px;opacity:.28;pointer-events:none}
+section{padding:54px 0 6px}
+.eyebrow{color:var(--pri);font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+section h2{font-size:clamp(1.5rem,4.5vw,2.1rem);margin:6px 0 8px}
+.lead{color:var(--mute);margin:0 0 24px;max-width:560px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.course{border-top:5px solid var(--c)}
+.course .ic{font-size:1.7rem}.course h3{font-size:1.15rem;margin:8px 0 6px}.course p{margin:0 0 12px;color:var(--mute);font-size:.92rem}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--pri);margin-right:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;color:var(--pri);font-size:1.3rem}
+details[open] summary::after{content:"−"}
+.nb{padding:0 16px 16px}
+.nb h4{margin:12px 0 2px;font-size:.95rem;color:var(--pri)}.nb p{margin:0;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.f{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;font:500 .88rem inherit;font-family:inherit;cursor:pointer}
+.f[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:var(--bg)}
+.fcard{background:linear-gradient(135deg,var(--pri2),var(--pri));color:#fff;border-radius:22px;padding:26px 22px;min-height:210px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;width:100%;text-align:left;border:0;font-family:inherit;box-shadow:var(--shadow)}
+.fcard small{opacity:.75;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
+.fcard .q{font:600 1.3rem/1.3 Fraunces,Georgia,serif;margin:8px 0}
+.fcard .a{margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.3);color:#e8dfb9}
+.fctl{display:flex;gap:10px;align-items:center;margin-top:14px}
+.fctl .btn{background:var(--card);color:var(--ink);border:1px solid var(--line)}.fctl span{margin-left:auto;color:var(--mute);font-size:.9rem}
+.ring{--p:0;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--soft) 0);display:grid;place-items:center;flex:0 0 auto}
+.ring i{font:700 1.2rem Fraunces,Georgia,serif;font-style:normal;background:var(--card);width:74px;height:74px;border-radius:50%;display:grid;place-items:center}
+.ov{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--c,var(--pri));width:0;transition:width .25s}
+label.t{display:flex;gap:10px;padding:6px 0;cursor:pointer;font-size:.93rem}label.t input{width:18px;height:18px;margin-top:4px;accent-color:var(--pri)}
+label.t.d span{color:var(--mute);text-decoration:line-through}
+footer{margin-top:60px;background:var(--pri2);color:#d9efe9;padding:30px 0;font-size:.9rem;border-radius:28px 28px 0 0}
+footer b{font-family:Fraunces,Georgia,serif;font-size:1.1rem;color:#fff}
+
+/* Olive glassmorphism layer */
+:root{--glass:rgba(255,254,248,.66);--glass-strong:rgba(255,254,248,.78);--glass-border:rgba(104,120,63,.20);--glass-glow:rgba(180,154,85,.13)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(34,41,26,.62);--glass-strong:rgba(34,41,26,.78);--glass-border:rgba(177,193,122,.19);--glass-glow:rgba(208,182,111,.10)}}
+:root[data-theme="dark"]{--glass:rgba(34,41,26,.62);--glass-strong:rgba(34,41,26,.78);--glass-border:rgba(177,193,122,.19);--glass-glow:rgba(208,182,111,.10)}
+body{background-image:radial-gradient(ellipse at 8% 18%,var(--glass-glow),transparent 34%),radial-gradient(ellipse at 92% 55%,var(--glass-glow),transparent 32%);background-attachment:fixed}
+header{background:color-mix(in srgb,var(--hdr) 76%,transparent);backdrop-filter:blur(18px) saturate(155%);-webkit-backdrop-filter:blur(18px) saturate(155%)}
+.card,details,.f,.tog,.fctl .btn{background:var(--glass);border-color:var(--glass-border);backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%)}
+.card{box-shadow:0 8px 28px rgba(43,52,29,.075),inset 0 1px 0 rgba(255,255,255,.48);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.course:hover,.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(43,52,29,.12),inset 0 1px 0 rgba(255,255,255,.55)}
+.nav{border-radius:0 0 18px 18px}
+.tag,.b2{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.fcard{background:linear-gradient(135deg,rgba(65,79,43,.88),rgba(104,120,63,.82)),radial-gradient(circle at 90% 10%,rgba(255,255,255,.22),transparent 42%);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.ring i{background:var(--glass-strong);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn{transition:transform .18s ease,filter .18s ease}.btn:active,.tog:active,.f:active{transform:scale(.97)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,details,.f,.tog,.fctl .btn{background:var(--card)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+</head>
+<body data-page="quiz">
+<header><div class="nav"><a class="brand" href="index.html">🧬 GEB Hub</a>
+<nav class="links" aria-label="Main navigation">
+<a href="index.html" data-page-link="home">Home</a>
+<a href="courses.html" data-page-link="courses">Courses</a>
+<a href="notes.html" data-page-link="notes">Notes</a>
+<a href="flashcards.html" data-page-link="flashcards">Flashcards</a>
+<a href="quiz.html" data-page-link="quiz">Quiz</a>
+<a href="planner.html" data-page-link="planner">Planner</a>
+</nav>
+<button class="tog" id="tog" aria-label="Toggle theme">🌓</button></div></header>
+<div class="hero" id="top"><svg class="helix" viewBox="0 0 120 300" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20 0C120 50 0 100 100 150S0 250 100 300"/><path d="M100 0C0 50 120 100 20 150S120 250 20 300"/><path d="M40 25h40M30 75h60M30 125h60M40 175h40M30 225h60M40 275h40" stroke-width="2"/></svg>
+<div class="wrap"><span class="tag">GENETIC ENGINEERING &amp; BIOTECHNOLOGY</span>
+<h1>Study smarter, one concept at a time.</h1>
+<p>Revision notes, active-recall flashcards and a progress planner for your core GEB courses, all in one place.</p>
+<div class="btns"><a class="btn b1" href="flashcards.html">Start flashcards</a><a class="btn b2" href="notes.html">Read notes</a></div>
+<div class="stats" id="stats"></div></div></div>
+<main class="wrap">
+<section id="courses"><div class="eyebrow">Courses</div><h2>What you’re studying</h2><p class="lead">Five subject areas, each with its own colour across the site.</p><div class="grid" id="cgrid"></div></section>
+<section id="notes"><div class="eyebrow">Revision notes</div><h2>Key ideas, quickly</h2><p class="lead">Tap a course to open its concise notes.</p><div id="nlist"></div></section>
+<section id="flashcards"><div class="eyebrow">Active recall</div><h2>Flashcard trainer</h2><p class="lead">Read the question, answer in your head, then tap the card.</p><div class="chips" id="fchips"></div><button class="fcard" id="fc"></button>
+<div class="fctl"><button class="btn" id="prev">← Prev</button><button class="btn" id="next">Next →</button><button class="btn" id="shuf">🔀</button><span id="fcount"></span></div></section>
+
+<section id="quiz"><div class="eyebrow">Test your understanding</div><h2>Quick MCQ challenge</h2>
+<p class="lead">Practice with a mixed-subject question set, get instant feedback, and review explanations.</p>
+<div class="card" id="quizBox">
+  <div class="searchrow"><span class="chip" id="quizSubject">Mixed subjects</span><span class="searchmeta" id="quizProgress">Question 1 of 10</span></div>
+  <div class="bar"><i id="quizBar" style="width:0%"></i></div>
+  <h3 id="quizQuestion" style="margin:18px 0 14px">Loading question…</h3>
+  <div id="quizOptions" class="grid"></div>
+  <div id="quizFeedback" class="nb" aria-live="polite" style="padding:12px 0"></div>
+  <div class="fextra"><button class="btn b1" id="quizNext" disabled>Next question →</button><button class="btn" id="quizRestart">Restart quiz</button></div>
+</div>
+<div class="card" id="quizResult" hidden><h3>Quiz complete</h3><p id="quizScore"></p><button class="btn b1" id="quizTryAgain">Try again</button></div>
+</section>
+<section id="planner"><div class="eyebrow">Progress</div><h2>Study planner</h2><p class="lead">Tick topics as you finish them. Progress is saved in this browser.</p>
+<div class="card ov"><div class="ring" id="ring"><i id="rtxt">0%</i></div><div><h3>Overall progress</h3><p id="rsub" style="margin:4px 0 0;color:var(--mute)"></p></div></div><div class="grid" id="pgrid"></div>
+<div class="card" style="margin-top:16px">
+  <div class="eyebrow">Focus session</div><h3 style="margin:6px 0">Pomodoro timer</h3>
+  <p class="lead" style="margin-bottom:12px">A 25-minute focus session followed by a short break.</p>
+  <div style="font:700 2.4rem Fraunces,Georgia,serif;margin:8px 0" id="timerDisplay">25:00</div>
+  <div class="fextra"><button class="btn b1" id="timerStart">Start</button><button class="btn" id="timerPause">Pause</button><button class="btn" id="timerReset">Reset</button><button class="btn" id="timerMode">Switch to 5-min break</button></div>
+  <p class="searchmeta" id="timerStatus" aria-live="polite">Ready when you are.</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><b>GEB Study Hub</b><br>Built for revision. Always cross-check details with your lecture slides and textbook.</div></footer>
+<script>
+var D=[
+{id:"bio",n:"Basic Biochemistry",ic:"⚗️",c:"#68783f",b:"Water, pH, buffers and carbohydrates.",
+t:["Scope of biochemistry and living matter","Water, pH, buffers, Henderson–Hasselbalch","Carbohydrates and food tests"],
+nt:[["Buffers","A buffer resists pH change and works best within about one unit of its pKa. pH = pKa + log([A⁻]/[HA])."],["Glycosidic bond","Formed by condensation between the anomeric carbon of one sugar and the OH of another molecule. It links mono- into di- and polysaccharides."],["Polysaccharides","Starch and glycogen are α-glucose storage polymers. Cellulose is a β-1,4 structural polymer."]],
+f:[["Henderson–Hasselbalch equation?","pH = pKa + log([A⁻]/[HA])."],["What does Benedict’s test detect?","Reducing sugars with a free aldehyde or ketone group. Sucrose is negative."],["Iodine test: starch vs glycogen?","Starch gives blue-black. Glycogen gives reddish-brown."]]},
+{id:"enz",n:"Enzymology",ic:"🔬",c:"#9a8954",b:"Classification, specificity, units and pH effects.",
+t:["History, IUBMB classes, EC numbers","Lock-and-key vs induced fit","Assays and activity units","Effect of pH on activity"],
+nt:[["Classification","Six IUBMB classes: oxidoreductases, transferases, hydrolases, lyases, isomerases and ligases (EC 1 to 6)."],["Specificity","Lock-and-key proposes a rigid, pre-shaped active site. Induced fit (Koshland) has the site reshape on substrate binding."],["Units","1 U converts 1 µmol of substrate per minute. 1 katal converts 1 mol per second."]],
+f:[["Six IUBMB enzyme classes?","Oxidoreductases, transferases, hydrolases, lyases, isomerases, ligases."],["1 U and 1 katal?","1 U = 1 µmol/min. 1 katal = 1 mol/s."],["Why does pH affect enzymes?","It changes ionisation of active-site residues and substrate, giving a bell-shaped curve. Extremes denature the enzyme."]]},
+{id:"phy",n:"Animal & Human Physiology",ic:"🫀",c:"#89966a",b:"Osmoregulation, blood, heart and circulation.",
+t:["Osmoregulation and homeostasis","Blood composition and hematopoiesis","ABO blood grouping","Cardiac conduction and ECG","Blood pressure and placental circulation"],
+nt:[["Fish osmoregulation","Freshwater fish gain water and lose salts, so they excrete dilute urine and absorb salts at the gills. Marine teleosts lose water, so they drink seawater and excrete salt through gill chloride cells."],["Cardiac conduction","SA node, then AV node, then bundle of His, then Purkinje fibres."],["Blood pressure","BP = cardiac output × total peripheral resistance."]],
+f:[["Freshwater fish water balance?","Hyperosmotic to the environment: gains water, loses salts, makes dilute urine."],["Conduction pathway of the heart?","SA node → AV node → bundle of His → Purkinje fibres."],["Universal RBC donor and recipient?","O negative donates to all. AB positive receives from all."]]},
+{id:"gen",n:"Genetics",ic:"🧬",c:"#596b3b",b:"Mendelian inheritance, mutations and mapping.",
+t:["Mendel’s laws and Punnett squares","Mutations","Gene mapping"],
+nt:[["Mendel’s laws","Segregation: alleles separate into different gametes. Independent assortment: genes on different chromosomes sort independently."],["Mutations","Point mutations include silent, missense and nonsense changes. Frameshifts come from insertions or deletions not in multiples of three."]],
+f:[["Dihybrid cross phenotype ratio?","9:3:3:1 for two independently assorting genes with complete dominance."],["Nonsense mutation?","A base change that creates a premature stop codon."]]},
+{id:"mic",n:"Microbiology",ic:"🦠",c:"#b49a55",b:"Bacteria, phages, culture media and genetics.",
+t:["Bacterial classification and reproduction","Culture media types","Phage life cycles"],
+nt:[["Binary fission","Bacteria divide by replicating the chromosome, elongating, then forming a septum to give two identical cells."],["Phage cycles","Lytic: the phage replicates and lyses the host. Lysogenic: the genome integrates as a prophage and replicates with the host."]],
+f:[["Lytic vs lysogenic cycle?","Lytic destroys the host cell at once. Lysogenic integrates the phage DNA and waits."],["Koch’s postulates aim?","To show that a specific microbe causes a specific disease."]]}
+];
+var S={};try{S=JSON.parse(localStorage.getItem("gebSite")||"{}")}catch(e){S={}}
+function sv(){try{localStorage.setItem("gebSite",JSON.stringify(S))}catch(e){}}
+function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e}
+var all=[];D.forEach(function(d){d.f.forEach(function(x){all.push({q:x[0],a:x[1],c:d.id,n:d.n})})});
+var nT=0;D.forEach(function(d){nT+=d.t.length});
+document.getElementById("stats").innerHTML="<div><b>"+D.length+"</b><span>courses</span></div><div><b>"+nT+"</b><span>topics</span></div><div><b>"+all.length+"</b><span>flashcards</span></div>";
+var cg=document.getElementById("cgrid");
+D.forEach(function(d){var c=E("div","card course");c.style.setProperty("--c",d.c);c.appendChild(E("div","ic",d.ic));c.appendChild(E("h3","",d.n));c.appendChild(E("p","",d.b));
+c.appendChild(E("span","chip",d.t.length+" topics"));c.appendChild(E("span","chip",d.f.length+" cards"));cg.appendChild(c)});
+var nl=document.getElementById("nlist");
+D.forEach(function(d,i){var x=E("details");if(i===0)x.open=true;var s=E("summary","",d.ic+" "+d.n);x.appendChild(s);var b=E("div","nb");
+d.nt.forEach(function(n){b.appendChild(E("h4","",n[0]));b.appendChild(E("p","",n[1]))});x.appendChild(b);nl.appendChild(x)});
+var fil="all",deck=all.slice(),ix=0,open=false;
+var ch=document.getElementById("fchips");
+function chips(){ch.textContent="";[{id:"all",n:"All"}].concat(D).forEach(function(d){var b=E("button","f",d.n);b.setAttribute("aria-pressed",fil===d.id);b.onclick=function(){fil=d.id;deck=all.filter(function(k){return fil==="all"||k.c===fil});ix=0;open=false;chips();card()};ch.appendChild(b)})}
+function card(){var f=document.getElementById("fc"),k=deck[ix];f.textContent="";f.appendChild(E("small","",k.n));f.appendChild(E("div","q",k.q));
+if(open)f.appendChild(E("div","a",k.a));else f.appendChild(E("small","","Tap to reveal answer"));
+document.getElementById("fcount").textContent=(ix+1)+" / "+deck.length}
+document.getElementById("fc").onclick=function(){open=!open;card()};
+document.getElementById("next").onclick=function(){ix=(ix+1)%deck.length;open=false;card()};
+document.getElementById("prev").onclick=function(){ix=(ix-1+deck.length)%deck.length;open=false;card()};
+document.getElementById("shuf").onclick=function(){for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=deck[i];deck[i]=deck[j];deck[j]=t}ix=0;open=false;card()};
+chips();card();
+var pg=document.getElementById("pgrid");
+function overall(){var n=0;D.forEach(function(d){(S[d.id]||[]).forEach(function(v){if(v)n++})});var p=Math.round(n/nT*100);
+document.getElementById("ring").style.setProperty("--p",p);document.getElementById("rtxt").textContent=p+"%";document.getElementById("rsub").textContent=n+" of "+nT+" topics completed"}
+D.forEach(function(d){var c=E("div","card");c.style.setProperty("--c",d.c);c.appendChild(E("h3","",d.ic+" "+d.n));var bar=E("div","bar"),fl=document.createElement("i");bar.appendChild(fl);c.appendChild(bar);
+var arr=S[d.id]||[];function up(){var n=arr.filter(Boolean).length;fl.style.width=(n/d.t.length*100)+"%"}
+d.t.forEach(function(t,i){var l=E("label","t"+(arr[i]?" d":"")),cb=document.createElement("input");cb.type="checkbox";cb.checked=!!arr[i];
+cb.onchange=function(){arr[i]=cb.checked;S[d.id]=arr;sv();l.className="t"+(cb.checked?" d":"");up();overall()};l.appendChild(cb);l.appendChild(E("span","",t));c.appendChild(l)});
+up();pg.appendChild(c)});
+overall();
+document.getElementById("tog").onclick=function(){var r=document.documentElement,dk=r.getAttribute("data-theme")?r.getAttribute("data-theme")==="dark":window.matchMedia("(prefers-color-scheme:dark)").matches;r.setAttribute("data-theme",dk?"light":"dark")};
+
+// MCQ practice engine: questions are additional practice material, separate from lecture notes.
+var quizBank=[
+{q:"Which equation relates pH, pKa and the ratio of conjugate base to acid?",o:["Michaelis–Menten equation","Henderson–Hasselbalch equation","Hardy–Weinberg equation","Nernst equation"],a:1,e:"The Henderson–Hasselbalch equation is pH = pKa + log([A⁻]/[HA]).",s:"Biochemistry"},
+{q:"Which test is commonly used to detect reducing sugars?",o:["Iodine test","Biuret test","Benedict’s test","Sudan III test"],a:2,e:"Benedict’s reagent detects reducing sugars, producing a colored precipitate on heating.",s:"Biochemistry"},
+{q:"Which enzyme class catalyzes hydrolysis reactions?",o:["Lyases","Hydrolases","Isomerases","Ligases"],a:1,e:"Hydrolases catalyze bond cleavage using water.",s:"Enzymology"},
+{q:"One enzyme unit (U) is defined as the amount that converts:",o:["1 mol substrate per second","1 µmol substrate per minute","1 mmol substrate per hour","1 g substrate per minute"],a:1,e:"One unit is the amount of enzyme that converts 1 µmol of substrate per minute under defined conditions.",s:"Enzymology"},
+{q:"What is the normal sequence of cardiac electrical conduction?",o:["AV node → SA node → Purkinje fibres → His bundle","SA node → AV node → His bundle → Purkinje fibres","His bundle → SA node → AV node → Purkinje fibres","SA node → Purkinje fibres → AV node → His bundle"],a:1,e:"The impulse normally starts at the SA node, passes through the AV node, then the His–Purkinje system.",s:"Physiology"},
+{q:"Freshwater bony fish generally:",o:["Drink large amounts of water","Lose water by osmosis","Gain water and produce dilute urine","Excrete highly concentrated urine"],a:2,e:"Their body fluids are more concentrated than freshwater, so water enters osmotically and salts are actively replenished.",s:"Physiology"},
+{q:"The typical F₂ phenotypic ratio of a Mendelian dihybrid cross is:",o:["3:1","1:2:1","9:3:3:1","1:1:1:1"],a:2,e:"The 9:3:3:1 ratio applies when two genes assort independently with complete dominance.",s:"Genetics"},
+{q:"A mutation that changes an amino-acid codon into a stop codon is:",o:["Silent","Missense","Nonsense","In-frame"],a:2,e:"A nonsense mutation introduces a premature stop codon.",s:"Genetics"},
+{q:"In the lytic bacteriophage cycle, the host cell ultimately:",o:["Becomes a gamete","Undergoes lysis","Forms a spore","Integrates the phage permanently"],a:1,e:"New phage particles are assembled and released when the host cell lyses.",s:"Microbiology"},
+{q:"The bacterial process that usually produces two daughter cells is:",o:["Budding","Meiosis","Binary fission","Conjugation"],a:2,e:"Binary fission follows chromosome replication, cell elongation and septum formation.",s:"Microbiology"}
+];
+var qOrder=[],qIndex=0,qScore=0,qAnswered=false;
+function startQuiz(){qOrder=quizBank.map(function(_,i){return i});for(var i=qOrder.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=qOrder[i];qOrder[i]=qOrder[j];qOrder[j]=t}qIndex=0;qScore=0;qAnswered=false;document.getElementById("quizBox").hidden=false;document.getElementById("quizResult").hidden=true;renderQuiz()}
+function renderQuiz(){var item=quizBank[qOrder[qIndex]],opts=document.getElementById("quizOptions");opts.textContent="";document.getElementById("quizSubject").textContent=item.s;document.getElementById("quizProgress").textContent="Question "+(qIndex+1)+" of "+qOrder.length;document.getElementById("quizBar").style.width=(qIndex/qOrder.length*100)+"%";document.getElementById("quizQuestion").textContent=item.q;document.getElementById("quizFeedback").textContent="";document.getElementById("quizNext").disabled=true; qAnswered=false;
+item.o.forEach(function(option,i){var b=E("button","card",String.fromCharCode(65+i)+". "+option);b.style.textAlign="left";b.onclick=function(){if(qAnswered)return;qAnswered=true;var correct=i===item.a;if(correct)qScore++;b.style.borderColor=correct?"#68783f":"#b85c4a";b.style.borderWidth="2px";Array.from(opts.children).forEach(function(x,k){x.disabled=true;if(k===item.a){x.style.borderColor="#68783f";x.style.borderWidth="2px"}});document.getElementById("quizFeedback").textContent=(correct?"Correct. ":"Not quite. Correct answer: "+item.o[item.a]+". ")+item.e;document.getElementById("quizNext").disabled=false};opts.appendChild(b)})}
+document.getElementById("quizNext").onclick=function(){if(!qAnswered)return;qIndex++;if(qIndex<qOrder.length)renderQuiz();else{document.getElementById("quizBox").hidden=true;document.getElementById("quizResult").hidden=false;document.getElementById("quizScore").textContent="You scored "+qScore+" out of "+qOrder.length+" ("+Math.round(qScore/qOrder.length*100)+"%).";document.getElementById("quizBar").style.width="100%"}};
+document.getElementById("quizRestart").onclick=startQuiz;document.getElementById("quizTryAgain").onclick=startQuiz;startQuiz();
+
+// Built-in focus timer. It only runs while this page is open.
+var timerSeconds=1500,timerRemaining=1500,timerInterval=null,timerBreak=false;
+function paintTimer(){var m=Math.floor(timerRemaining/60),s=timerRemaining%60;document.getElementById("timerDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+document.getElementById("timerStart").onclick=function(){if(timerInterval)return;document.getElementById("timerStatus").textContent=timerBreak?"Break in progress.":"Focus session in progress.";timerInterval=setInterval(function(){timerRemaining--;paintTimer();if(timerRemaining<=0){clearInterval(timerInterval);timerInterval=null;document.getElementById("timerStatus").textContent=timerBreak?"Break finished. Ready for another focus session?":"Focus session complete. Take a short break.";if(navigator.vibrate)navigator.vibrate([150,80,150])}},1000)};
+document.getElementById("timerPause").onclick=function(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;document.getElementById("timerStatus").textContent="Timer paused."}};
+document.getElementById("timerReset").onclick=function(){if(timerInterval)clearInterval(timerInterval);timerInterval=null;timerRemaining=timerSeconds;paintTimer();document.getElementById("timerStatus").textContent="Timer reset."};
+document.getElementById("timerMode").onclick=function(){if(timerInterval)clearInterval(timerInterval);timerInterval=null;timerBreak=!timerBreak;timerSeconds=timerBreak?300:1500;timerRemaining=timerSeconds;paintTimer();document.getElementById("timerMode").textContent=timerBreak?"Switch to 25-min focus":"Switch to 5-min break";document.getElementById("timerStatus").textContent=timerBreak?"Break mode selected.":"Focus mode selected."};
+
+</script>
+
+<style>
+.page-hidden{display:none!important}
+.links a[aria-current="page"]{background:var(--soft);color:var(--ink);font-weight:700}
+.page-intro{padding:28px 0 0}
+@media(max-width:620px){.nav{gap:8px}.brand{font-size:.95rem}.links{gap:1px}.links a{padding:7px 9px;font-size:.78rem}}
+</style>
+<script>
+(function(){
+ const page=document.body.dataset.page||'home';
+ const sectionFor={home:'courses',courses:'courses',notes:'notes',flashcards:'flashcards',quiz:'quiz',planner:'planner'};
+ document.querySelectorAll('main section').forEach(s=>{if(s.id!==sectionFor[page])s.classList.add('page-hidden')});
+ if(page!=='home')document.getElementById('top')?.classList.add('page-hidden');
+ document.querySelectorAll('[data-page-link]').forEach(a=>{if(a.dataset.pageLink===page)a.setAttribute('aria-current','page')});
+ const titles={home:'Your study dashboard',courses:'Your GEB courses',notes:'Revision notes',flashcards:'Active recall',quiz:'Test your understanding',planner:'Plan, focus, and track'};
+ document.title=(titles[page]||'GEB Study Hub')+' | GEB Study Hub';
+})();
+</script>
+
+</body>
+</html>
