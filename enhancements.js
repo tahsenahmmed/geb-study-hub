@@ -73,7 +73,7 @@ function dashboard(){
  const actions=$("#homeActions");if(actions&&done===0&&mastered===0&&quiz.length===0){actions.textContent="";const c=make("article","card action-card");c.append(make("div","eyebrow","First session"),make("h3","","Start your first topic"),make("p","muted","Choose a course and mark topics as you work through them. Your progress stays on this device."));const a=make("a","btn primary","Explore courses →");a.href="courses.html";c.append(a);const q=make("a","btn","Try a 5-question sample quiz →");q.href="quiz.html?sample=5";c.append(q);actions.append(c)}
  const courses=$("#homeCourses");if(courses&&done===0){courses.textContent="";const c=make("article","card empty-state");c.append(make("h3","","Your subject progress will appear here"),make("p","muted","Complete your first topic to see progress bars and identify subjects that need attention."));const a=make("a","btn primary","Start a topic →");a.href="courses.html";c.append(a);courses.prepend(c)}
  installAttentionFilter();
- const dueBadge=make("span","due-badge",String(due));dueBadge.setAttribute("aria-label",due+" flashcards due");document.querySelectorAll('.mobile-tabs a[href="flashcards.html"]').forEach(a=>a.append(dueBadge));
+ const dueBadge=make("span","due-badge",String(due));dueBadge.setAttribute("aria-label",due+" flashcards due");document.querySelectorAll('.mobile-tabs a[href="flashcards.html"], .topbar .nav a[href="flashcards.html"]').forEach(a=>{if(!a.querySelector(".due-badge"))a.append(dueBadge.cloneNode(true))});
 }
 
 function installAttentionFilter(){
@@ -118,7 +118,7 @@ function rateCard(r){
  s.cardReviews[question]={interval:next,due:due.toISOString().slice(0,10),lastReviewed:new Date().toISOString(),rating:["Again","Hard","Good","Easy"][r]};
  markStudyDay(s);putState(s);updateDueLabels();dashboard();alert(r===0?"Card scheduled to review again today.":"Next review in "+next+" day"+(next===1?"":"s")+".");
 }
-function updateDueLabels(){const s=getState(),n=dueCount(s);const elx=$("#masteredCount");if(elx)elx.textContent=(s.mastered||[]).length+" mastered · "+n+" due today";const nav=document.querySelector('.mobile-tabs a[href="flashcards.html"]');if(nav&&!nav.querySelector(".due-badge"))nav.append(make("span","due-badge",String(n)))}
+function updateDueLabels(){const s=getState(),n=dueCount(s);const elx=$("#masteredCount");if(elx)elx.textContent=(s.mastered||[]).length+" mastered · "+n+" due today";document.querySelectorAll('.mobile-tabs a[href="flashcards.html"], .topbar .nav a[href="flashcards.html"]').forEach(nav=>{if(!nav.querySelector(".due-badge"))nav.append(make("span","due-badge",String(n)));else nav.querySelector(".due-badge").textContent=String(n)})}
 function trackQuiz(){
  if(document.body.dataset.page!=="quiz")return;
  const next=$("#quizNext");if(!next)return;
