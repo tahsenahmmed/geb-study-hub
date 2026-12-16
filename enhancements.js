@@ -57,7 +57,7 @@ function renderSearch(q){
 function streakCount(s){
  const days=Array.isArray(s.studyDays)?s.studyDays:[];const set=new Set(days);
  let n=0,d=new Date();d.setHours(0,0,0,0);
- while(set.has(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}
+ while(set.has(localDateKey(d))){n++;d.setDate(d.getDate()-1)}
  return n;
 }
 function dueCount(s){
